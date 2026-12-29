@@ -416,13 +416,13 @@ dashboard.add(display);
 
 // Small steering wheel
 const steeringWheel = new THREE.Mesh(
- new THREE.TorusGeometry(.17,.025,12,40),
+ new THREE.TorusGeometry(.25,.035,16,48),
  new THREE.MeshStandardMaterial({
   color:0x222831,
-  metalness:0.4
+  metalness:0.5
  })
 );
-steeringWheel.position.set(0,-.43,-1.25);
+steeringWheel.position.set(0,-.38,-1.15);
 dashboard.add(steeringWheel);
 
 // Steering center
