@@ -423,18 +423,22 @@ function cameraUpdate(){
  if(view===0){
   dashboard.visible=false;
 
-  camera.position.lerp(
-   new THREE.Vector3(car.position.x,5.2,8.5),.12
+  camera.position.set(
+   car.position.x,
+   5.5,
+   9
   );
-  camera.lookAt(car.position.x,1,-7);
+  camera.lookAt(car.position.x,1,-8);
 
  }else{
   dashboard.visible=true;
 
-  camera.position.lerp(
-   new THREE.Vector3(car.position.x,1.25,.15),.18
+  camera.position.set(
+   car.position.x,
+   2.15,
+   1.1
   );
-  camera.lookAt(car.position.x,.8,-35);
+  camera.lookAt(car.position.x,1.5,-25);
  }
 }
 
