@@ -432,20 +432,6 @@ steeringWheel.add(wheelCenter);
 camera.add(dashboard);
 scene.add(camera);
 
-// STEERING WHEEL
-const steeringWheel = new THREE.Mesh(
- new THREE.TorusGeometry(.38,.07,12,40),
- new THREE.MeshStandardMaterial({color:0x111111})
-);
-steeringWheel.position.set(0,-.35,-.75);
-dashboard.add(steeringWheel);
-const wheelCenter = new THREE.Mesh(
- new THREE.CylinderGeometry(.12,.12,.08,24),
- new THREE.MeshStandardMaterial({color:0xff2222})
-);
-wheelCenter.rotation.z=Math.PI/2;
-steeringWheel.add(wheelCenter);
-scene.add(camera);
 
 function cameraUpdate(){
  if(view===0){
