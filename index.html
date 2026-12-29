@@ -395,43 +395,48 @@ const dashMaterial = new THREE.MeshStandardMaterial({
  roughness:0.7
 });
 
-// Dashboard panel
+// Dashboard
 const dash = new THREE.Mesh(
- new THREE.BoxGeometry(2.8,.22,.55),
+ new THREE.BoxGeometry(2.5,.18,.45),
  dashMaterial
 );
-dash.position.set(0,-.48,-1.5);
+dash.position.set(0,-.72,-1.55);
 dashboard.add(dash);
 
-// Dashboard display
+// Digital display
 const display = new THREE.Mesh(
- new THREE.BoxGeometry(.65,.025,.25),
+ new THREE.BoxGeometry(.45,.025,.16),
  new THREE.MeshStandardMaterial({
   color:0x00d9ff,
   emissive:0x003344
  })
 );
-display.position.set(0,-.34,-1.5);
+display.position.set(0,-.59,-1.55);
 dashboard.add(display);
 
-// Steering wheel
+// Small steering wheel
 const steeringWheel = new THREE.Mesh(
- new THREE.TorusGeometry(.32,.045,12,40),
- new THREE.MeshStandardMaterial({color:0x222831})
+ new THREE.TorusGeometry(.17,.025,12,40),
+ new THREE.MeshStandardMaterial({
+  color:0x222831,
+  metalness:0.4
+ })
 );
-steeringWheel.position.set(0,-.15,-1.05);
+steeringWheel.position.set(0,-.43,-1.25);
 dashboard.add(steeringWheel);
 
+// Steering center
 const wheelCenter = new THREE.Mesh(
- new THREE.CylinderGeometry(.09,.09,.07,24),
- new THREE.MeshStandardMaterial({color:0x087bff})
+ new THREE.CylinderGeometry(.055,.055,.045,24),
+ new THREE.MeshStandardMaterial({
+  color:0x087bff
+ })
 );
 wheelCenter.rotation.z=Math.PI/2;
 steeringWheel.add(wheelCenter);
 
 camera.add(dashboard);
 scene.add(camera);
-
 
 function cameraUpdate(){
  if(view===0){
