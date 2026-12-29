@@ -403,12 +403,15 @@ const dash = new THREE.Mesh(
 dash.position.set(0,-.72,-1.55);
 dashboard.add(dash);
 
-// Digital display
+// DIGITAL DASHBOARD SCREEN
 const display = new THREE.Mesh(
- new THREE.BoxGeometry(.45,.025,.16),
+ new THREE.BoxGeometry(.65,.035,.25),
  new THREE.MeshStandardMaterial({
-  color:0x00d9ff,
-  emissive:0x003344
+  color:0x001b2b,
+  emissive:0x0077aa,
+  emissiveIntensity:0.8,
+  metalness:0.5,
+  roughness:0.3
  })
 );
 display.position.set(0,-.59,-1.55);
