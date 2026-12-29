@@ -417,6 +417,26 @@ const display = new THREE.Mesh(
 display.position.set(0,-.59,-1.55);
 dashboard.add(display);
 
+// DIGITAL SCREEN TEXT
+const screenCanvas = document.createElement("canvas");
+screenCanvas.width = 512;
+screenCanvas.height = 256;
+
+const screenCtx = screenCanvas.getContext("2d");
+
+const screenTexture = new THREE.CanvasTexture(screenCanvas);
+
+const screenText = new THREE.Mesh(
+ new THREE.PlaneGeometry(.62,.22),
+ new THREE.MeshBasicMaterial({
+  map:screenTexture,
+  transparent:true
+ })
+);
+
+screenText.position.set(0,-.59,-1.52);
+dashboard.add(screenText);
+
 // Small steering wheel
 const steeringWheel = new THREE.Mesh(
  new THREE.TorusGeometry(.25,.035,16,48),
@@ -597,7 +617,31 @@ car.position.x=THREE.MathUtils.clamp(car.position.x+steer*6*dt,-3.5,3.5);
   car.position.x=THREE.MathUtils.clamp(car.position.x,-5.3,5.3);
 
   score+=Math.round(speed*10);
-  document.getElementById("speed").innerText=Math.round(speed*200);document.getElementById("score").innerText=score;
+const currentSpeed = Math.round(speed*200);
+
+document.getElementById("speed").innerText=currentSpeed;
+document.getElementById("score").innerText=score;
+
+const rpm = Math.round(speed*6000);
+const gear = speed < 0.1 ? "N" :
+             speed < 0.4 ? "1" :
+             speed < 0.7 ? "2" :
+             speed < 1.0 ? "3" : "4";
+screenCtx.clearRect(0,0,512,256);
+
+screenCtx.fillStyle="#00eaff";
+screenCtx.font="bold 48px Arial";
+screenCtx.textAlign="center";
+
+screenCtx.fillText("ULTIMATE RACING",256,55);
+
+screenCtx.font="bold 65px Arial";
+screenCtx.fillText(Math.round(speed*200)+" KM/H",256,135);
+
+screenCtx.font="bold 38px Arial";
+screenCtx.fillText("RPM "+rpm+"   GEAR "+gear,256,205);
+
+screenTexture.needsUpdate=true;
 
   for(const m of marks){
    m.position.z+=speed*65*dt;
